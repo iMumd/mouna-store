@@ -15,3 +15,8 @@ Route::view('/faq', 'pages.faq')->name('faq');
 
 // المنتجات
 Route::resource('products', ProductController::class)->only(['index', 'show']);
+
+// أي رابط غير معرف
+Route::fallback(function () {
+    return response()->view('errors.404', [], 404);
+});
