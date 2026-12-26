@@ -14,6 +14,10 @@ Route::controller(PageController::class)->group(function () {
 Route::view('/faq', 'pages.faq')->name('faq');
 
 // المنتجات
+Route::get('/products/category/{name}', [ProductController::class, 'category'])
+    ->whereIn('name', array_keys(ProductController::CATEGORIES))
+    ->name('products.category');
+
 Route::resource('products', ProductController::class)->only(['index', 'show']);
 
 // أي رابط غير معرف

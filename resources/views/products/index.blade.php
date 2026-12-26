@@ -5,6 +5,13 @@
 @section('content')
     <h1 class="mb-4">المنتجات</h1>
 
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="{{ route('products.index') }}" @class(['btn', 'btn-zaatar' => request()->routeIs('products.index'), 'btn-outline-zaatar' => ! request()->routeIs('products.index')])>الكل</a>
+        @foreach ($categories as $slug => $label)
+            <a href="{{ route('products.category', $slug) }}" @class(['btn', 'btn-zaatar' => request()->route('name') === $slug, 'btn-outline-zaatar' => request()->route('name') !== $slug])>{{ $label }}</a>
+        @endforeach
+    </div>
+
     <div class="row g-4">
         @forelse ($products as $product)
             <div class="col-md-6 col-lg-4">

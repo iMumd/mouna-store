@@ -5,12 +5,39 @@ namespace App\Http\Controllers;
 class ProductController extends Controller
 {
     /**
+     * اسم التصنيف في الرابط => الاسم المعروض.
+     */
+    public const CATEGORIES = [
+        'oils' => 'زيوت',
+        'spices' => 'بهارات',
+        'grains' => 'حبوب',
+        'sweets' => 'حلويات',
+    ];
+
+    /**
      * Display a listing of the resource.
      */
     public function index()
     {
         return view('products.index', [
             'products' => $this->products(),
+            'categories' => self::CATEGORIES,
+        ]);
+    }
+
+    /**
+     * عرض منتجات تصنيف واحد.
+     */
+    public function category(string $name)
+    {
+        $products = array_filter(
+            $this->products(),
+            fn ($product) => $product['category'] === self::CATEGORIES[$name]
+        );
+
+        return view('products.index', [
+            'products' => $products,
+            'categories' => self::CATEGORIES,
         ]);
     }
 
