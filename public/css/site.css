@@ -1,0 +1,52 @@
+:root {
+    --zaatar: #2f4a35;
+    --zaatar-dark: #22372a;
+    --sumac: #9c2f3b;
+    --bs-body-font-family: "Cairo", Tahoma, sans-serif;
+    --bs-body-color: #26302a;
+    --bs-link-color-rgb: 47, 74, 53;
+    --bs-link-hover-color-rgb: 156, 47, 59;
+}
+
+h1, h2, h3 { font-weight: 700; line-height: 1.4; }
+p, li, dd { line-height: 1.9; }
+
+.site-nav { background: var(--zaatar); }
+.navbar-brand { font-size: 1.6rem; font-weight: 700; }
+.site-nav .nav-link { color: #dfe8e1; border-bottom: 2px solid transparent; }
+.site-nav .nav-link:hover { color: #fff; }
+.site-nav .nav-link.active { color: #fff; border-bottom-color: #e8a5ac; font-weight: 500; }
+.site-footer { background: var(--zaatar-dark); color: #dfe8e1; }
+
+.btn-zaatar {
+    --bs-btn-bg: var(--zaatar);
+    --bs-btn-color: #fff;
+    --bs-btn-border-color: var(--zaatar);
+    --bs-btn-hover-bg: var(--zaatar-dark);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--zaatar-dark);
+    --bs-btn-active-color: #fff;
+}
+.btn-outline-zaatar {
+    --bs-btn-color: var(--zaatar);
+    --bs-btn-border-color: var(--zaatar);
+    --bs-btn-hover-bg: var(--zaatar);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--zaatar);
+    --bs-btn-active-color: #fff;
+}
+
+.hero { background: #e6ede7; border-radius: .75rem; padding: clamp(2rem, 6vw, 4.5rem); }
+.hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); max-width: 18ch; }
+.hero p { max-width: 55ch; }
+
+.text-narrow { max-width: 65ch; }
+
+.product-card { border: 1px solid #d3dcd5; }
+.product-card.is-first { border: 2px solid var(--zaatar); }
+.product-number { font-size: 2rem; font-weight: 700; line-height: 1; color: var(--zaatar); }
+.price { font-size: 1.2rem; font-weight: 700; }
+.badge-offer { background: var(--sumac); color: #fff; }
+.badge-note { background: #e6ede7; color: var(--zaatar-dark); }
+
+.error-code { font-size: clamp(5rem, 18vw, 9rem); font-weight: 700; line-height: 1; color: var(--zaatar); }
