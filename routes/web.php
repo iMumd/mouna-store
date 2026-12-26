@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 // الصفحات الثابتة
@@ -11,3 +12,6 @@ Route::controller(PageController::class)->group(function () {
 });
 
 Route::view('/faq', 'pages.faq')->name('faq');
+
+// المنتجات
+Route::resource('products', ProductController::class)->only(['index', 'show']);
